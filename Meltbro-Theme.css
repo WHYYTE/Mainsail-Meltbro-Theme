@@ -1,0 +1,624 @@
+/* ============================================
+   Schwarz-Rot-Gold Mainsail Theme
+   Installation: Mainsail > Einstellungen > Oberfläche > Benutzerdefiniertes CSS
+   ============================================ */
+
+:root {
+  /* Hauptfarben */
+  --color-primary: #000000;
+  --color-secondary: #D00000;
+  --color-accent: #FFD700;
+  
+  /* Hintergrundfarben */
+  --v-primary-base: #000000 !important;
+  --v-primary-lighten1: #1a1a1a !important;
+  --v-primary-lighten2: #2d2d2d !important;
+  --v-primary-darken1: #000000 !important;
+  
+  /* Sekundärfarben (Rot) */
+  --v-secondary-base: #D00000 !important;
+  --v-secondary-lighten1: #E63946 !important;
+  --v-secondary-darken1: #A80000 !important;
+  
+  /* Akzentfarbe (Gold) */
+  --v-accent-base: #FFD700 !important;
+  --v-accent-lighten1: #FFE54C !important;
+  --v-accent-darken1: #D4AF37 !important;
+  
+  /* Toolbar & Navigation */
+  --v-toolbar-base: #1a1a1a !important;
+  
+  /* Panels & Cards */
+  --v-panel-base: #1a1a1a !important;
+  --v-card-base: #2d2d2d !important;
+  
+  /* Text */
+  --v-text-base: #ffffff !important;
+  --v-text-lighten1: #e0e0e0 !important;
+  --v-text-darken1: #b0b0b0 !important;
+  
+  /* Erfolg, Warnung, Fehler */
+  --v-success-base: #4caf50 !important;
+  --v-warning-base: #FFD700 !important;
+  --v-error-base: #D00000 !important;
+  --v-info-base: #FFD700 !important;
+}
+
+/* Banner Streifen am oberen Rand */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(to right, 
+    #000000 0%, #000000 33.33%,
+    #D00000 33.33%, #D00000 66.66%,
+    #FFD700 66.66%, #FFD700 100%
+  );
+  z-index: 9999;
+  box-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+  pointer-events: none;
+}
+
+/* Seitlicher Banner */
+.v-navigation-drawer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    #000000 0%, #000000 33.33%,
+    #D00000 33.33%, #D00000 66.66%,
+    #FFD700 66.66%, #FFD700 100%
+  );
+  z-index: 1;
+}
+
+/* Globaler Hintergrund */
+.v-application {
+  background-color: #000000 !important;
+}
+
+.v-main {
+  background-color: transparent !important;
+}
+
+/* Navigation Drawer */
+.v-navigation-drawer {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  border-right: 2px solid #D00000 !important;
+  box-shadow: 5px 0 15px rgba(208, 0, 0, 0.3) !important;
+}
+
+.v-navigation-drawer__border {
+  background-color: #D00000 !important;
+  width: 2px !important;
+}
+
+/* App Bar / Toolbar */
+.v-app-bar,
+.v-toolbar {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%) !important;
+  border-bottom: 3px solid #D00000 !important;
+  box-shadow: 0 3px 10px rgba(208, 0, 0, 0.4) !important;
+}
+
+.v-app-bar__title,
+.v-toolbar__title {
+  color: #FFD700 !important;
+  font-weight: bold !important;
+  text-shadow: 2px 2px 4px rgba(208, 0, 0, 0.5);
+}
+
+/* Cards */
+.v-card {
+  background: linear-gradient(145deg, #2d2d2d 0%, #1a1a1a 100%) !important;
+  border: 2px solid #3d3d3d !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 
+              0 0 20px rgba(208, 0, 0, 0.1) !important;
+  border-radius: 8px !important;
+}
+
+.v-card:hover {
+  border-color: #D00000 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6),
+              0 0 25px rgba(208, 0, 0, 0.3) !important;
+}
+
+.v-card__title {
+  color: #FFD700 !important;
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.2) 0%, transparent 100%) !important;
+  border-bottom: 2px solid #D00000 !important;
+  padding: 16px !important;
+  font-weight: bold !important;
+}
+
+.v-card__subtitle {
+  color: #e0e0e0 !important;
+}
+
+.v-card__text {
+  color: #ffffff !important;
+}
+
+/* Buttons - alle Varianten */
+.v-btn {
+  background: linear-gradient(135deg, #D00000 0%, #A80000 100%) !important;
+  color: #FFD700 !important;
+  border: 1px solid rgba(255, 215, 0, 0.3) !important;
+  font-weight: 600 !important;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease !important;
+}
+
+.v-btn:hover:not(.v-btn--disabled) {
+  background: linear-gradient(135deg, #E63946 0%, #D00000 100%) !important;
+  border-color: #FFD700 !important;
+  box-shadow: 0 4px 12px rgba(208, 0, 0, 0.5),
+              0 0 20px rgba(255, 215, 0, 0.3) !important;
+  transform: translateY(-2px);
+}
+
+.v-btn--disabled {
+  background: linear-gradient(135deg, #3d3d3d 0%, #2d2d2d 100%) !important;
+  color: #808080 !important;
+  border-color: #4d4d4d !important;
+}
+
+.v-btn.primary {
+  background: linear-gradient(135deg, #D00000 0%, #A80000 100%) !important;
+  color: #FFD700 !important;
+}
+
+.v-btn.accent {
+  background: linear-gradient(135deg, #FFD700 0%, #D4AF37 100%) !important;
+  color: #000000 !important;
+  border-color: #D00000 !important;
+}
+
+.v-btn.secondary {
+  background: linear-gradient(135deg, #3d3d3d 0%, #1a1a1a 100%) !important;
+  color: #FFD700 !important;
+}
+
+/* Icon Buttons */
+.v-btn--icon {
+  background: rgba(208, 0, 0, 0.2) !important;
+  border: 1px solid rgba(208, 0, 0, 0.4) !important;
+}
+
+.v-btn--icon:hover {
+  background: rgba(208, 0, 0, 0.4) !important;
+  border-color: #FFD700 !important;
+}
+
+/* Tabs */
+.v-tabs {
+  background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  border-bottom: 2px solid #D00000 !important;
+}
+
+.v-tab {
+  color: #b0b0b0 !important;
+  font-weight: 500 !important;
+  border-right: 1px solid rgba(208, 0, 0, 0.2) !important;
+}
+
+.v-tab:hover {
+  color: #FFD700 !important;
+  background: rgba(208, 0, 0, 0.1) !important;
+}
+
+.v-tab--active {
+  color: #FFD700 !important;
+  background: rgba(208, 0, 0, 0.3) !important;
+  border-bottom: 3px solid #FFD700 !important;
+  font-weight: bold !important;
+}
+
+.v-tabs-slider {
+  background-color: #FFD700 !important;
+  height: 3px !important;
+}
+
+/* List Items */
+.v-list {
+  background-color: transparent !important;
+}
+
+.v-list-item {
+  color: #ffffff !important;
+  border-left: 3px solid transparent !important;
+  transition: all 0.3s ease !important;
+}
+
+.v-list-item:hover {
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.2) 0%, transparent 100%) !important;
+  border-left-color: #D00000 !important;
+  padding-left: 20px !important;
+}
+
+.v-list-item--active {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.15) 0%, transparent 100%) !important;
+  border-left: 3px solid #FFD700 !important;
+  color: #FFD700 !important;
+}
+
+.v-list-item__icon {
+  color: #FFD700 !important;
+}
+
+.v-list-item--active .v-list-item__icon {
+  color: #FFD700 !important;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+
+/* Input Fields */
+.v-text-field input,
+.v-textarea textarea {
+  color: #ffffff !important;
+}
+
+.v-text-field .v-label,
+.v-textarea .v-label,
+.v-select .v-label {
+  color: #b0b0b0 !important;
+}
+
+.v-text-field--filled > .v-input__control > .v-input__slot,
+.v-textarea--filled > .v-input__control > .v-input__slot {
+  background-color: #2d2d2d !important;
+  border: 1px solid #3d3d3d !important;
+}
+
+.v-input--is-focused .v-label {
+  color: #FFD700 !important;
+}
+
+.v-input--is-focused fieldset,
+.v-input--is-focused .v-input__slot {
+  border-color: #D00000 !important;
+  box-shadow: 0 0 10px rgba(208, 0, 0, 0.3) !important;
+}
+
+.v-input__slot {
+  background-color: #2d2d2d !important;
+}
+
+/* Select Dropdown */
+.v-select__selections {
+  color: #ffffff !important;
+}
+
+.v-select.v-input--is-focused .v-input__slot {
+  border-color: #D00000 !important;
+}
+
+.v-menu__content {
+  background-color: #2d2d2d !important;
+  border: 2px solid #D00000 !important;
+}
+
+.v-list-item--active .v-list-item__title {
+  color: #FFD700 !important;
+}
+
+/* Switches & Checkboxes */
+.v-input--switch .v-input--selection-controls__input {
+  color: #D00000 !important;
+}
+
+.v-input--switch.v-input--is-active .v-input--selection-controls__input {
+  color: #FFD700 !important;
+}
+
+.v-input--checkbox .v-icon {
+  color: #D00000 !important;
+}
+
+.v-input--checkbox.v-input--is-active .v-icon {
+  color: #FFD700 !important;
+}
+
+/* Progress Bars */
+.v-progress-linear {
+  background-color: #2d2d2d !important;
+  border: 1px solid #3d3d3d !important;
+}
+
+.v-progress-linear__determinate,
+.v-progress-linear__indeterminate .long,
+.v-progress-linear__indeterminate .short {
+  background: linear-gradient(90deg, #000000 0%, #D00000 50%, #FFD700 100%) !important;
+}
+
+.v-progress-circular {
+  color: #FFD700 !important;
+}
+
+.v-progress-circular__overlay {
+  stroke: #D00000 !important;
+}
+
+/* Chips */
+.v-chip {
+  background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%) !important;
+  border: 1px solid #D00000 !important;
+  color: #FFD700 !important;
+  font-weight: 500 !important;
+}
+
+.v-chip:hover {
+  border-color: #FFD700 !important;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.3) !important;
+}
+
+.v-chip .v-icon {
+  color: #D00000 !important;
+}
+
+/* Badges */
+.v-badge__badge {
+  background-color: #D00000 !important;
+  color: #FFD700 !important;
+  border: 1px solid #FFD700 !important;
+  font-weight: bold !important;
+}
+
+/* Alerts */
+.v-alert {
+  border-left: 4px solid #D00000 !important;
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.1) 0%, transparent 100%) !important;
+}
+
+.v-alert--error {
+  border-left-color: #D00000 !important;
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.2) 0%, transparent 100%) !important;
+}
+
+.v-alert--warning {
+  border-left-color: #FFD700 !important;
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%) !important;
+}
+
+.v-alert--success {
+  border-left-color: #4caf50 !important;
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.1) 0%, transparent 100%) !important;
+}
+
+/* Dialogs & Modals */
+.v-dialog {
+  background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  border: 3px solid #D00000 !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8),
+              0 0 60px rgba(208, 0, 0, 0.4) !important;
+}
+
+.v-dialog > .v-card > .v-card__title {
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.3) 0%, transparent 100%) !important;
+}
+
+.v-overlay__scrim {
+  background-color: rgba(0, 0, 0, 0.5) !important;
+}
+
+.v-overlay--active .v-overlay__scrim {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Data Tables */
+.v-data-table {
+  background-color: transparent !important;
+}
+
+.v-data-table > .v-data-table__wrapper > table {
+  background: linear-gradient(145deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+}
+
+.v-data-table thead {
+  background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%) !important;
+  border-bottom: 2px solid #D00000 !important;
+}
+
+.v-data-table th {
+  color: #FFD700 !important;
+  font-weight: bold !important;
+  border-right: 1px solid rgba(208, 0, 0, 0.2) !important;
+}
+
+.v-data-table tbody tr {
+  border-bottom: 1px solid rgba(208, 0, 0, 0.1) !important;
+}
+
+.v-data-table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.1) 0%, transparent 100%) !important;
+}
+
+.v-data-table tbody tr:nth-child(even) {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+}
+
+.v-data-table td {
+  color: #ffffff !important;
+  border-right: 1px solid rgba(208, 0, 0, 0.05) !important;
+}
+
+/* Expansion Panels */
+.v-expansion-panel {
+  background-color: #2d2d2d !important;
+  border: 1px solid #3d3d3d !important;
+  margin-bottom: 8px !important;
+}
+
+.v-expansion-panel-header {
+  color: #FFD700 !important;
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.1) 0%, transparent 100%) !important;
+  border-left: 3px solid #D00000 !important;
+}
+
+.v-expansion-panel-header:hover {
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.2) 0%, transparent 100%) !important;
+}
+
+.v-expansion-panel-content {
+  color: #ffffff !important;
+}
+
+/* Tooltips */
+.v-tooltip__content {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  border: 2px solid #D00000 !important;
+  color: #FFD700 !important;
+  font-weight: 500 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Snackbar */
+.v-snack__wrapper {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  border: 2px solid #D00000 !important;
+  color: #FFD700 !important;
+}
+
+.v-snack__content {
+  color: #ffffff !important;
+}
+
+/* Dividers */
+.v-divider {
+  border-color: rgba(208, 0, 0, 0.3) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, #0d0d0d 0%, #1a1a1a 100%);
+  border-left: 1px solid rgba(208, 0, 0, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #D00000 0%, #A80000 100%);
+  border-radius: 6px;
+  border: 2px solid #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #FFD700 0%, #D4AF37 100%);
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: #1a1a1a;
+}
+
+/* Temperature Display */
+.temp-display,
+.temperature-display,
+[class*="temp"] {
+  color: #FFD700 !important;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+               0 0 20px rgba(208, 0, 0, 0.3);
+  font-weight: bold !important;
+}
+
+/* Status Icons */
+.status-icon,
+.v-icon.status {
+  color: #FFD700 !important;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.4));
+}
+
+/* Emergency Stop Button */
+.emergency-stop,
+[class*="emergency"],
+[class*="stop-btn"] {
+  background: linear-gradient(135deg, #D00000 0%, #8B0000 100%) !important;
+  color: #FFD700 !important;
+  border: 3px solid #FFD700 !important;
+  font-weight: bold !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1px !important;
+}
+
+.emergency-stop:hover,
+[class*="emergency"]:hover {
+  background: linear-gradient(135deg, #FF0000 0%, #D00000 100%) !important;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.6),
+              0 0 40px rgba(255, 215, 0, 0.4) !important;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Printer Status Colors */
+.printer-status.printing {
+  color: #FFD700 !important;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+  50% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 30px rgba(208, 0, 0, 0.5); }
+}
+
+.printer-status.idle {
+  color: #4caf50 !important;
+}
+
+.printer-status.error {
+  color: #D00000 !important;
+}
+
+/* Webcam Frame */
+.webcam-wrapper,
+[class*="webcam"] img {
+  border: 3px solid #D00000 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5),
+              0 0 20px rgba(208, 0, 0, 0.3) !important;
+  border-radius: 8px;
+}
+
+/* File Manager */
+.file-list-item:hover {
+  background: linear-gradient(90deg, rgba(208, 0, 0, 0.1) 0%, transparent 100%) !important;
+  border-left: 3px solid #D00000 !important;
+}
+
+.file-list-item.selected {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%) !important;
+  border-left: 3px solid #FFD700 !important;
+}
+
+/* Console / Terminal */
+.console,
+.terminal,
+[class*="console"],
+[class*="terminal"] {
+  background-color: #0d0d0d !important;
+  color: #FFD700 !important;
+  border: 2px solid #D00000 !important;
+  font-family: 'Consolas', 'Monaco', monospace !important;
+}
+
+.console .error {
+  color: #FF4444 !important;
+}
+
+.console .warning {
+  color: #FFD700 !important;
+}
+
+.console .info {
+  color: #4FC3F7 !important;
+}
